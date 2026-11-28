@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/*
+ * JellyFolio Design System — Warm Editorial Collector's Archive
+ */
+@theme {
+  --color-warm-50: #fbf7f0;
+  --color-warm-100: #f5eee2;
+  --color-warm-200: #e9decb;
+  --color-warm-300: #d9c8ae;
+  --color-warm-400: #c4aa87;
+  --color-warm-500: #b87d4b;
+  --color-warm-600: #996236;
+  --color-warm-700: #6e543b;
+  --color-warm-800: #493524;
+  --color-warm-900: #2b1f14;
+
+  --color-moss: #3f7d58;
+  --color-moss-soft: #ebf5ee;
+  --color-coral: #c4554d;
+  --color-coral-soft: #fdf0ee;
+
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-pill: 9999px;
+  --radius-card: 20px;
+  --radius-badge: 9999px;
+  --radius-button: 14px;
+}
+
+/* Editorial atmosphere & subtle archival texture */
+html,
+body {
+  background-color: var(--color-warm-50);
+  color: var(--color-warm-900);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.bg-archival-hero {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(212, 165, 116, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 85% 15%, rgba(127, 176, 105, 0.1), transparent 65%),
+    radial-gradient(ellipse 40% 45% at 15% 20%, rgba(196, 85, 77, 0.07), transparent 65%);
+}
+
+.bg-paper-grain {
+  background-image: radial-gradient(rgba(43, 31, 20, 0.045) 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+/* Soft editorial elevation */
+.card-elevated {
+  box-shadow:
+    0 1px 2px rgba(43, 31, 20, 0.04),
+    0 6px 20px -8px rgba(43, 31, 20, 0.08);
+}
+
+.card-elevated-hover {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.card-elevated-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 6px rgba(43, 31, 20, 0.05),
+    0 18px 34px -14px rgba(43, 31, 20, 0.14);
+}
+
+/* Animation utilities */
+@layer components {
+  .animate-in {
+    animation: fadeInUp var(--duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fade-in {
+    animation-name: fadeInUp;
+  }
+
+  .slide-in-from-bottom-4 {
+    --slide-distance: 14px;
+  }
+}
+
+@layer utilities {
+  .duration-500 {
+    --duration: 0.55s;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--slide-distance, 10px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
