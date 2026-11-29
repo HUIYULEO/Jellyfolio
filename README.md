@@ -2,6 +2,8 @@
 
 > Find the hidden value in your Jellycat collection.
 
+在线访问：[https://jellyfolio.vercel.app](https://jellyfolio.vercel.app)
+
 Jellyfolio 是一个面向 Jellycat 收藏者的检索与二级市场估值 Web 应用，基于历史成交记录提供单品市场估值、停产溢价追踪、价格分布可视化与多尺寸对比。
 
 ## 核心功能
