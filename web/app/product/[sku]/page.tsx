@@ -10,6 +10,7 @@ import { SizeVariants } from "@/components/SizeVariants";
 import { RecentSales } from "@/components/RecentSales";
 import { PriceChart } from "@/components/PriceChart";
 import { RetiredBadge } from "@/components/RetiredBadge";
+import { SharePhotoButton } from "@/components/SharePhotoButton";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import type { Metadata } from "next";
 
@@ -37,7 +38,7 @@ export async function generateMetadata({
       description: priceText
         ? `${product.name} market value: ${priceText}. Based on ${
             valuation?.sale_count ?? 0
-          } recent eBay sales.${product.is_retired ? " Retired." : ""}`
+          } recent online market sales.${product.is_retired ? " Retired." : ""}`
         : `${product.name} on JellyFolio.`,
     };
   } catch {
@@ -86,13 +87,20 @@ export default async function ProductPage({ params }: { params: Params }) {
 
       {/* Product Header */}
       <header className="mt-6 rounded-card bg-white border border-warm-200/90 p-5 sm:p-7 card-elevated flex flex-col sm:flex-row gap-6 items-start">
-        <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0 rounded-[16px] bg-warm-100/90 border border-warm-200/70 overflow-hidden self-center sm:self-start">
-          <ProductImage
-            src={product.image_url}
-            alt={product.name}
-            sizes="(min-width: 640px) 160px, 128px"
-            className="object-contain p-3"
-            priority
+        <div className="flex flex-col items-center gap-2.5 flex-shrink-0 self-center sm:self-start">
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-[16px] bg-warm-100/90 border border-warm-200/70 overflow-hidden">
+            <ProductImage
+              src={product.image_url}
+              alt={product.name}
+              sizes="(min-width: 640px) 160px, 128px"
+              className="object-contain p-3"
+              priority
+            />
+          </div>
+          <SharePhotoButton
+            sku={product.sku}
+            name={product.name}
+            hasPhoto={Boolean(product.image_url)}
           />
         </div>
 
@@ -153,7 +161,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             No valuation data yet
           </p>
           <p className="mt-1.5 text-sm text-warm-700 max-w-md mx-auto">
-            We haven&apos;t tracked enough recent verified eBay sales for this
+            We haven&apos;t tracked enough recent verified online market sales for this
             edition yet. Check back soon as our index expands.
           </p>
         </section>

@@ -16,7 +16,7 @@ const TABS: {
   {
     key: "price",
     label: "Most Valuable",
-    subtitle: "Highest 90-day median eBay resale prices",
+    subtitle: "Highest 90-day median online market resale prices",
     icon: Crown,
   },
   {

@@ -18,7 +18,7 @@ export function RecentSales({ sales }: { sales: Sale[] }) {
           Recent Sales
         </h3>
         <p className="text-warm-700 text-sm rounded-card bg-white border border-warm-200/90 px-5 py-6 card-elevated">
-          No recent verified eBay sales tracked yet.
+          No recent verified online market sales tracked yet.
         </p>
       </div>
     );
@@ -31,7 +31,7 @@ export function RecentSales({ sales }: { sales: Sale[] }) {
           Recent Verified Sales
         </h3>
         <span className="font-mono text-[11px] text-warm-600">
-          Latest {sales.length} on eBay
+          Latest {sales.length} online sales
         </span>
       </div>
       <ul className="rounded-card bg-white border border-warm-200/90 overflow-hidden divide-y divide-warm-100 card-elevated">

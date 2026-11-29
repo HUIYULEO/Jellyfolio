@@ -58,7 +58,7 @@ export default async function Home() {
           <div className="max-w-5xl mx-auto px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/85 border border-warm-200 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-warm-700 shadow-xs mb-6">
               <span className="h-1.5 w-1.5 rounded-full bg-moss" />
-              Verified eBay Sold Market Index
+              Verified Online Market Sales Index
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-warm-900 leading-[1.08] max-w-3xl mx-auto">

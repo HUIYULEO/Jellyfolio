@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,9 +25,10 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "JellyFolio — Find the hidden value in your Jellycat collection",
   description:
-    "Search any Jellycat plush and see its current market value based on real eBay sales data.",
+    "Search any Jellycat plush and see its current market value based on real online marketplace sales data.",
 };
 
 export default function RootLayout({
@@ -39,20 +42,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-warm-50 text-warm-900 selection:bg-warm-500/20 selection:text-warm-900">
         <Navbar />
         <div className="flex-1 flex flex-col">{children}</div>
-        <footer className="mt-20 border-t border-warm-200/80 bg-warm-100/60">
-          <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-warm-700">
-            <div className="flex items-center gap-2">
-              <span className="font-serif font-semibold text-sm text-warm-900">
-                JellyFolio
-              </span>
-              <span className="text-warm-300">·</span>
-              <span>Independent Jellycat Secondary Market Index</span>
-            </div>
-            <p className="text-warm-700/80">
-              Data from verified eBay sold listings · Not affiliated with Jellycat Limited
-            </p>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
