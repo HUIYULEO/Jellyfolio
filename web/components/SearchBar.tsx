@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { Search, Loader2, X, ArrowRight } from "lucide-react";
+import { ProductImage } from "@/components/ProductImage";
 import { searchProducts } from "@/lib/queries";
 import { formatPrice } from "@/lib/format";
 import type { SearchResult } from "@/lib/types";
@@ -140,15 +140,13 @@ export function SearchBar({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative h-10 w-10 rounded-xl bg-warm-100 border border-warm-200/70 overflow-hidden flex-shrink-0">
-                    {r.image_url ? (
-                      <Image
-                        src={r.image_url}
-                        alt={r.name}
-                        fill
-                        sizes="40px"
-                        className="object-contain p-1"
-                      />
-                    ) : null}
+                    <ProductImage
+                      src={r.image_url}
+                      alt={r.name}
+                      sizes="40px"
+                      className="object-contain p-1"
+                      compact
+                    />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="text-sm font-medium text-warm-900 truncate group-hover:text-warm-600 transition-colors">

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { ProductImage } from "@/components/ProductImage";
 import type { TrendingItem } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 
@@ -21,19 +21,12 @@ export function ProductCard({
     >
       {/* Matted photo frame */}
       <div className="relative aspect-[4/3] rounded-[14px] bg-warm-100/80 mb-3.5 overflow-hidden border border-warm-200/60">
-        {item.image_url ? (
-          <Image
-            src={item.image_url}
-            alt={item.name}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
-            className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-          />
-        ) : (
-          <div className="h-full w-full flex items-center justify-center font-serif text-sm text-warm-400">
-            No image
-          </div>
-        )}
+        <ProductImage
+          src={item.image_url}
+          alt={item.name}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
+          className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+        />
 
         {/* Top-left badges: rank or retired */}
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
