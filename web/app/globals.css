@@ -1,36 +1,41 @@
 @import "tailwindcss";
 
 /*
- * JellyFolio Design System — Warm Editorial Collector's Archive
+ * JellyFolio Design System: Bright Jellycat London Sky & Gallery White
  */
 @theme {
-  --color-warm-50: #fbf7f0;
-  --color-warm-100: #f5eee2;
-  --color-warm-200: #e9decb;
-  --color-warm-300: #d9c8ae;
-  --color-warm-400: #c4aa87;
-  --color-warm-500: #b87d4b;
-  --color-warm-600: #996236;
-  --color-warm-700: #6e543b;
-  --color-warm-800: #493524;
-  --color-warm-900: #2b1f14;
+  /* Crisp gallery white & airy sky-mist surfaces */
+  --color-warm-50: #fbfdfe;
+  --color-warm-100: #f0f6f8;
+  --color-warm-200: #dce8ec;
+  --color-warm-300: #bdd3db;
+  --color-warm-400: #7f9aa6;
 
-  --color-moss: #3f7d58;
-  --color-moss-soft: #ebf5ee;
-  --color-coral: #c4554d;
-  --color-coral-soft: #fdf0ee;
+  /* Signature Jellycat London Cerulean Sky accent */
+  --color-warm-500: #0e839c;
+  --color-warm-600: #0a687d;
 
+  /* Clean Harbor Navy ink ramp (WCAG AA+) */
+  --color-warm-700: #46606e;
+  --color-warm-800: #1e3d4d;
+  --color-warm-900: #142936;
+
+  /* Fresh semantic accents */
+  --color-moss: #12805c;
+  --color-moss-soft: #e6f7f1;
+  --color-coral: #d13d58;
+  --color-coral-soft: #fdedf0;
+
+  /* 2-font system: Fraunces editorial serif + Plus Jakarta Sans UI/body */
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-pill: 9999px;
-  --radius-card: 20px;
+  --radius-card: 16px;
   --radius-badge: 9999px;
-  --radius-button: 14px;
+  --radius-button: 12px;
 }
 
-/* Editorial atmosphere & subtle archival texture */
 html,
 body {
   background-color: var(--color-warm-50);
@@ -41,67 +46,66 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.bg-archival-hero {
+/* Sunlit Jellycat Robin's-Egg Sky full-bleed opening stage */
+.bg-sky-stage {
+  background-color: #dff1f6;
   background-image:
-    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(212, 165, 116, 0.22), transparent 70%),
-    radial-gradient(ellipse 40% 45% at 85% 15%, rgba(127, 176, 105, 0.1), transparent 65%),
-    radial-gradient(ellipse 40% 45% at 15% 20%, rgba(196, 85, 77, 0.07), transparent 65%);
+    radial-gradient(ellipse 75% 60% at 50% -15%, rgba(14, 131, 156, 0.2), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 90% 25%, rgba(255, 255, 255, 0.72), transparent 65%),
+    radial-gradient(ellipse 42% 45% at 10% 80%, rgba(209, 61, 88, 0.08), transparent 65%);
 }
 
-.bg-paper-grain {
-  background-image: radial-gradient(rgba(43, 31, 20, 0.045) 0.75px, transparent 0.75px);
-  background-size: 20px 20px;
+/* Deep luminous ocean-teal surface for focused contrast moments */
+.bg-ocean-cta {
+  background-color: #134659;
+  background-image:
+    radial-gradient(ellipse 65% 60% at 85% 0%, rgba(79, 195, 217, 0.24), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10% 100%, rgba(18, 128, 92, 0.2), transparent 65%);
 }
 
-/* Soft editorial elevation */
+/* Clean airy card elevation */
 .card-elevated {
   box-shadow:
-    0 1px 2px rgba(43, 31, 20, 0.04),
-    0 6px 20px -8px rgba(43, 31, 20, 0.08);
+    0 1px 2px rgba(20, 41, 54, 0.04),
+    0 6px 20px -10px rgba(20, 41, 54, 0.09);
 }
 
 .card-elevated-hover {
   transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.22s ease;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-elevated-hover:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow:
-    0 2px 6px rgba(43, 31, 20, 0.05),
-    0 18px 34px -14px rgba(43, 31, 20, 0.14);
-}
-
-/* Animation utilities */
-@layer components {
-  .animate-in {
-    animation: fadeInUp var(--duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .fade-in {
-    animation-name: fadeInUp;
-  }
-
-  .slide-in-from-bottom-4 {
-    --slide-distance: 14px;
-  }
-}
-
-@layer utilities {
-  .duration-500 {
-    --duration: 0.55s;
-  }
+    0 2px 8px rgba(20, 41, 54, 0.06),
+    0 16px 32px -14px rgba(20, 41, 54, 0.14);
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(var(--slide-distance, 10px));
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: fadeInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

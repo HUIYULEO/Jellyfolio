@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
@@ -18,17 +18,11 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "JellyFolio — Find the hidden value in your Jellycat collection",
+  title: "JellyFolio: Jellycat Resale Values and Market Index",
   description:
-    "Search any Jellycat plush and see its current market value based on real online marketplace sales data.",
+    "Search any Jellycat plush and see its current secondary market value based on verified historical sales.",
 };
 
 export default function RootLayout({
@@ -37,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full ${fraunces.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`h-full ${fraunces.variable} ${jakarta.variable}`}
     >
       <body className="min-h-full flex flex-col bg-warm-50 text-warm-900 selection:bg-warm-500/20 selection:text-warm-900">
         <Navbar />

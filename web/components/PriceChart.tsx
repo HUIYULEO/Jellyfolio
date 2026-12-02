@@ -17,7 +17,6 @@ import { formatPrice } from "@/lib/format";
 
 const CHART_HEIGHT = 240;
 
-/** Measure parent width with ResizeObserver — avoids ResponsiveContainer SSR bug. */
 function useContainerWidth() {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -57,13 +56,11 @@ export function PriceChart({
 
   if (validSales.length === 0) return null;
 
-  // Build data points
   const isSparse = validSales.length < 5;
   let data: Point[];
   let title: string;
 
   if (isSparse) {
-    // Show individual sales as-is
     data = validSales.map((s) => ({
       date: new Date(s.ended_at).toLocaleDateString("en-US", {
         month: "short",
@@ -71,9 +68,8 @@ export function PriceChart({
       }),
       price: Math.round(s.sold_price as number),
     }));
-    title = "Recent prices";
+    title = "Recent sold prices";
   } else {
-    // Bucket into time windows
     const earliest = new Date(validSales[0].ended_at).getTime();
     const latest = new Date(
       validSales[validSales.length - 1].ended_at,
@@ -114,7 +110,6 @@ export function PriceChart({
         };
       });
 
-    // Smooth with 3-point moving average
     data =
       raw.length >= 3
         ? raw.map((pt, i) => ({
@@ -140,22 +135,22 @@ export function PriceChart({
   const chartProps = {
     width: width || 400,
     height: CHART_HEIGHT,
-    margin: { top: 5, right: 12, bottom: 5, left: 0 },
+    margin: { top: 8, right: 12, bottom: 5, left: 0 },
   };
 
   const sharedAxes = (
     <>
-      <CartesianGrid stroke="#E9DECB" strokeDasharray="3 3" vertical={false} />
+      <CartesianGrid stroke="#DCE8EC" strokeDasharray="3 3" vertical={false} />
       <XAxis
         dataKey="date"
-        tick={{ fill: "#6E543B", fontSize: 11 }}
-        axisLine={{ stroke: "#E9DECB" }}
+        tick={{ fill: "#46606E", fontSize: 12 }}
+        axisLine={{ stroke: "#DCE8EC" }}
         tickLine={false}
       />
       <YAxis
         tickFormatter={(v) => `$${v}`}
-        tick={{ fill: "#6E543B", fontSize: 11 }}
-        axisLine={{ stroke: "#E9DECB" }}
+        tick={{ fill: "#46606E", fontSize: 12 }}
+        axisLine={{ stroke: "#DCE8EC" }}
         tickLine={false}
         width={48}
       />
@@ -163,36 +158,36 @@ export function PriceChart({
   );
 
   const tooltipStyle = {
-    background: "#FBF7F0",
-    border: "1px solid #E9DECB",
-    borderRadius: 14,
-    fontSize: 12,
-    color: "#2B1F14",
-    boxShadow: "0 8px 20px -8px rgba(43, 31, 20, 0.16)",
+    background: "#FFFFFF",
+    border: "1px solid #DCE8EC",
+    borderRadius: 12,
+    fontSize: 13,
+    color: "#142936",
+    boxShadow: "0 8px 20px -8px rgba(20, 41, 54, 0.14)",
   };
 
   const medianLine = median !== null && (
     <ReferenceLine
       y={median}
-      stroke="#B87D4B"
+      stroke="#0A687D"
       strokeDasharray="4 4"
       label={{
         value: `Median ${formatPrice(median)}`,
         position: "insideTopRight",
-        fill: "#996236",
-        fontSize: 10,
+        fill: "#0A687D",
+        fontSize: 12,
       }}
     />
   );
 
   return (
     <div>
-      <h3 className="font-serif text-lg font-semibold text-warm-900 mb-3">
+      <h2 className="font-serif text-2xl font-semibold tracking-[-0.02em] text-warm-900 mb-4">
         {title}
-      </h3>
+      </h2>
       <div
         ref={ref}
-        className="rounded-card bg-white border border-warm-200/90 p-5 overflow-hidden card-elevated"
+        className="rounded-2xl bg-white border border-warm-200 p-5 overflow-hidden card-elevated"
       >
         {width > 0 &&
           (isSparse ? (
@@ -203,14 +198,14 @@ export function PriceChart({
                 formatter={(value) => [formatPrice(value as number), "Sold"]}
               />
               {medianLine}
-              <Scatter dataKey="price" fill="#B87D4B" r={5} />
+              <Scatter dataKey="price" fill="#0E839C" r={5} />
             </ScatterChart>
           ) : (
             <AreaChart data={data} {...chartProps}>
               <defs>
                 <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#B87D4B" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#B87D4B" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#0E839C" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#0E839C" stopOpacity={0} />
                 </linearGradient>
               </defs>
               {sharedAxes}
@@ -223,7 +218,7 @@ export function PriceChart({
               <Area
                 type="natural"
                 dataKey="price"
-                stroke="#B87D4B"
+                stroke="#0E839C"
                 fill="url(#colorPrice)"
                 strokeWidth={2.25}
                 isAnimationActive={false}

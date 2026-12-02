@@ -1,15 +1,15 @@
 import type { Confidence } from "@/lib/types";
 
-const styles: Record<Confidence, string> = {
-  high: "bg-moss-soft text-moss border-moss/25",
-  medium: "bg-warm-100 text-warm-700 border-warm-300",
-  low: "bg-warm-100 text-warm-700 border-warm-200",
+const lightStyles: Record<Confidence, string> = {
+  high: "text-moss",
+  medium: "text-warm-600",
+  low: "text-warm-700",
 };
 
-const dotStyles: Record<Confidence, string> = {
-  high: "bg-moss",
-  medium: "bg-warm-500",
-  low: "bg-warm-400",
+const darkStyles: Record<Confidence, string> = {
+  high: "text-emerald-300",
+  medium: "text-[#d4ac63]",
+  low: "text-warm-300",
 };
 
 const labels: Record<Confidence, string> = {
@@ -21,20 +21,19 @@ const labels: Record<Confidence, string> = {
 export function ConfidenceBadge({
   confidence,
   saleCount,
+  variant = "light",
 }: {
   confidence: Confidence;
   saleCount: number | null;
+  variant?: "light" | "dark";
 }) {
   const count = saleCount ?? 0;
+  const styles = variant === "dark" ? darkStyles : lightStyles;
+
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${styles[confidence]}`}
-    >
-      <span className={`h-1.5 w-1.5 rounded-full ${dotStyles[confidence]}`} />
+    <span className={`font-semibold tabular-nums ${styles[confidence]}`}>
       {labels[confidence]}
-      {count > 0 && (
-        <span className="font-mono opacity-80">· {count} sales</span>
-      )}
+      {count > 0 ? ` (${count} sales)` : ""}
     </span>
   );
 }

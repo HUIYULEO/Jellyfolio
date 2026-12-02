@@ -10,25 +10,29 @@ export function StatsRow({
 }) {
   const range =
     valuation.min_price !== null && valuation.max_price !== null
-      ? `${formatPrice(valuation.min_price)} – ${formatPrice(valuation.max_price)}`
-      : "—";
+      ? `${formatPrice(valuation.min_price)} to ${formatPrice(valuation.max_price)}`
+      : "Unavailable";
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+    <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl bg-white border border-warm-200 divide-y sm:divide-y-0 sm:divide-x divide-warm-200 card-elevated">
       <Stat
-        label="NWT Median"
+        label="New with tags median"
         value={formatPrice(valuation.nwt_median)}
         sub={
           valuation.nwt_count
             ? `${valuation.nwt_count} new-with-tag sale${valuation.nwt_count === 1 ? "" : "s"}`
-            : "no NWT sales"
+            : "No NWT sales recorded"
         }
       />
-      <Stat label="Price Range" value={range} sub="90-day observed spread" />
       <Stat
-        label="Original Retail"
+        label="Observed price range"
+        value={range}
+        sub="90-day filtered spread"
+      />
+      <Stat
+        label="Original retail"
         value={formatPrice(product.retail_price)}
-        sub={product.retail_price ? "Manufacturer MSRP" : "MSRP unknown"}
+        sub={product.retail_price ? "Manufacturer MSRP" : "MSRP not recorded"}
       />
     </div>
   );
@@ -44,14 +48,12 @@ function Stat({
   sub: string;
 }) {
   return (
-    <div className="rounded-card bg-white border border-warm-200/90 px-5 py-4 text-center card-elevated">
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-warm-600">
-        {label}
-      </p>
-      <p className="mt-1.5 font-mono text-xl font-semibold text-warm-900 tabular-nums">
+    <div className="px-5 py-4 text-center">
+      <p className="text-[13px] font-medium text-warm-700">{label}</p>
+      <p className="mt-1 font-serif text-2xl font-semibold text-warm-900 tabular-nums">
         {value}
       </p>
-      <p className="text-xs text-warm-700/75 mt-0.5">{sub}</p>
+      <p className="text-[13px] text-warm-700 mt-0.5">{sub}</p>
     </div>
   );
 }
